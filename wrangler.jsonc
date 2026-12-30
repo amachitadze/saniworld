@@ -1,0 +1,22 @@
+{
+  "name": "sani-world",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-11-18",
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.html"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sani-world",
+      "database_id": "REPLACE_WITH_D1_ID",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

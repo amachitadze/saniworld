@@ -1,0 +1,8 @@
+{
+  "name": "sani-world",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node verify.mjs"
+  }
+}
