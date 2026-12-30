@@ -1,5 +1,23 @@
 # სანის სამყარო · El mundo de Sani
 
+[ქართული](https://sani.avma.ge/?lang=ka) · [Español](https://sani.avma.ge/?lang=es) · [Deployment history](https://github.com/amachitadze/saniworld/actions/workflows/sani-world.yml)
+
+## Updating the live game
+
+The complete playable game, including both languages, is in `index.html`. Keep scripts and assets inline. The current limit is 1,500,000 bytes.
+
+1. Merge changes into `main`. Every push triggers the **Sani World** workflow.
+2. GitHub Actions runs the room tests and checks the game script syntax. If the checks pass, a separate job publishes the tested HTML with a short-lived GitHub identity tied to the file contents.
+3. Open or refresh the game. Existing sessions stay open. [Check the live revision](https://sani.avma.ge/api/version) against the commit on GitHub.
+
+If a check fails, the last published game remains available. To roll back, revert the game change on `main`. A new push generates a new deployment. To republish the latest revision, use **Actions → Sani World → Run workflow** on `main`.
+
+Only trusted maintainers should have write access to `main`. The hosted service accepts this repository's production workflow only. Renaming the repository, workflow file or branch requires updating the hosting configuration first.
+
+The multiplayer service is deployed separately. The pipeline tests `worker/rooms.js` but does not deploy server code, database migrations, or hosting configuration. Coordinate server changes before changing the game protocol.
+
+## Local play
+
 Open index.html for solo play. Use ?lang=ka or ?lang=es. Saves and the gallery are local to the browser and origin. GitHub Pages serves the solo game only.
 
 ## Private multiplayer rooms
